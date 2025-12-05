@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            flex-direction: column;
+            margin: 0;
+            justify-content: space-between;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: rgb(10, 120, 148);
+            top: 0;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        h1 {
+            color: #ffffff;
+        }
+
+        h2 {
+            margin-top: 40px;
+            text-align: center;
+            color: black;
+            opacity: 0;
+            animation: fade-in 2s ease-in-out forwards;
+            font-size: 2rem;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 2rem;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        h4 {
+            text-align: center;
+            font-size: 2rem;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        p {
+            font-size: 1.5rem;
+            text-align: center;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .caixa {
+            max-width: 500px;
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px black;
+            margin: 0;
+            color: #1e293b;
+            margin-left: 60px;
+            animation: caixa 1s ease-out, mover 2.0s 1s infinite;
+        }
+
+
+        @keyframes caixa {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+
+        }
+
+
+        .caixa2 {
+            max-width: 500px;
+            background-color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px black;
+            margin: 0;
+            color: #1e293b;
+            margin-left: 60px;
+            animation: caixa 1s ease-out, mover 2.0s 1s infinite;
+        }
+
+        .img {
+            box-shadow: 0 4px 10px black;
+            border-radius: 50%;
+            height: 250px;
+            width: 250px;
+            margin: 0;
+            transform: translateY(-30px);
+            animation: img 1s ease-out forwards, mover 2.0s 1s infinite;
+        }
+
+
+        @keyframes img {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0) translateY(-20px);
+            }
+        }
+
+        @keyframes mover {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(-20px);
+            }
+
+            50% {
+                transform: translateX(0) translateY(0px);
+            }
+        }
+
+        .img4:hover {
+            transform: scale(1.1);
+            ;
+        }
+
+        .img2 {
+            box-shadow: 0 4px 10px black;
+            border-radius: 50%;
+            height: 250px;
+            width: 250px;
+            margin: 0;
+            transform: translateY(-20px);
+            animation: img 1s ease-out, mover 2.0s 1s infinite;
+        }
+
+        .sobre {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 40px auto;
+            max-width: 900px;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            animation: shake 1.5s ease-in-out infinite;
+        }
+
+        ul li a:hover {
+            background-color: #ffffff;
+            transform: scale(1.05);
+            color: #1e293b;
+        }
+
+        .valores {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 50px;
+            flex-wrap: wrap;
+            animation: fade-in 2s ease-in-out forwards;
+
+        }
+
+        .valor-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .valor-item button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #0a7894;
+            color: #fff;
+            cursor: pointer;
+            animation: button 1s ease-in-out infinite;
+        }
+
+        .valor-item button:hover {
+            background-color: #1ca3d2;
+        }
+
+
+        .img3 {
+            height: 300px;
+            width: 300px;
+            animation: button 1s ease-in-out infinite;
+        }
+
+        .img4 {
+            height: 250px;
+            width: 250px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px black;
+            animation: img4 2.0s infinite;
+        }
+
+        .img4:hover {
+            transform: scale(1.1);
+        }
+
+        .caixa3 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        h5 {
+            text-align: center;
+            font-size: 2rem;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        h6 {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 15px;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        footer {
+            background-color: rgb(10, 120, 148);
+            height: 100px;
+            margin-top: 100px;
+            animation: fade-in 2s ease-in-out forwards;
+        }
+
+        .logo {
+            height: 80px;
+            width: 80px;
+            animation: logo 2.0s infinite;
+        }
+
+        @keyframes img4 {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(20px);
+            }
+        }
+
+        @keyframes logo {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        @keyframes button {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .slide-in {
+            background-color: blueviolet;
+            color: white;
+            padding: 20px;
+            font-size: 10px;
+            animation: slidein 1s ease-out;
+        }
+
+
+        .expand {
+            display: inline-block;
+            background-color: aqua;
+            color: white;
+            padding: 20px 40px;
+            font-size: 20px;
+            text-align: center;
+            border-radius: 5px;
+            animation: expand 1s ease-in-out infinite;
+        }
+
+        .Btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition-duration: 0.3s;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+            background-color: #00d757;
+        }
+
+        .sign {
+            width: 100%;
+            transition-duration: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sign svg {
+            width: 25px;
+        }
+
+        .sign svg path {
+            fill: white;
+        }
+
+        .text {
+            position: absolute;
+            right: 0%;
+            width: 0%;
+            opacity: 0;
+            color: white;
+            font-size: 1.2em;
+            font-weight: 600;
+            transition-duration: 0.3s;
+        }
+
+        .Btn:hover {
+            width: 150px;
+            border-radius: 40px;
+            transition-duration: 0.3s;
+        }
+
+        .Btn:hover .sign {
+            width: 30%;
+            transition-duration: 0.3s;
+            padding-left: 10px;
+        }
+
+        .Btn:hover .text {
+            opacity: 1;
+            width: 70%;
+            transition-duration: 0.3s;
+            padding-right: 10px;
+        }
+
+        .Btn:active {
+            transform: translate(2px, 2px);
+        }
+
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(5px);
+            }
+
+            25% {
+                transform: translateX(-10);
+            }
+
+            50% {
+                transform: translateX(10px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 470px;
+            margin: 0 auto;
+            transform: translateY(60px);
+        }
+
+        .p {
+            text-align: center;
+            color: rgb(10, 120, 148);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .form-card {
+            margin-bottom: 20px;
+        }
+
+        .form-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .form-card textarea {
+            resize: none;
+            width: 100%;
+        }
+
+        .container button {
+            display: inline-block;
+            background-color: rgb(10, 120, 148);
+            color: white;
+            border: 2px;
+            border-radius: 15px;
+            width: 120px;
+            height: 30px;
+        }
+
+        .a {
+            color: rgb(0, 0, 0);
+        }
+
+        .info-bloco p {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="/logo/ChatGPT Image 13 de nov. de 2025, 10_57_57.png">
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 id="inicio">Bem-vindo ao meu portfólio!</h2>
+
+        <h3>Olá, sou <br /> Aline</h3>
+        <section class="sobre">
+            <div class="caixa">
+                <p>
+                    Produtora e designer apaixonada por dar vida a ideias por meio de vídeos criativos e visuais
+                    inspiradores.
+                    Transformo conceitos em histórias que envolvem, comunicam e conectam marcas ao público certo.
+                </p>
+            </div>
+            <img class="img" src="http://127.0.0.1:5502/img/Capturar.PNG" />
+        </section>
+        <h4 id="sobre">Sobre Nós</h4>
+        <section class="sobre">
+            <div class="caixa2">
+                <div>
+                    <p>
+                        Somos uma produtora de vídeos e design apaixonada por movimento e criatividade. Nossa missão é
+                        transformar
+                        suas ideias em visuais envolventes e dinâmicos. Com uma equipe talentosa e equipamentos de
+                        ponta,
+                        estamos
+                        prontos para dar vida aos seus projetos.
+                    </p>
+                </div>
+            </div>
+            <img class="img2" src="/foto/ChatGPT Image 13 de out. de 2025, 14_12_00.png" />
+        </section>
+        <h5>Nossos valores</h5>
+        <section class="valores">
+            <div class="valor-item">
+                <img class="img3" src="/colaborção/3848183.png" />
+                <p>Colaboração</p>
+                <button>Ver mais</button>
+            </div>
+            <div class="valor-item">
+                <img class="img3" src="/qualidade/11440946.png" />
+                <p>Qualidade</p>
+                <button>Ver mais</button>
+            </div>
+            <div class="valor-item">
+                <img class="img3" src="/inovaçaão/5985365.png" />
+                <p>Inovação</p>
+                <button>Ver mais</button>
+            </div>
+        </section>
+        <h6>
+            Nossos trabalho
+        </h6>
+        <section class="caixa3">
+            <div>
+                <img class="img4" src="/Trabalho1/Studio Motion estudio (3).jpg">
+            </div>
+            <div>
+                <img class="img4" src="/Trabalho2/Studio Motion estudio (2).jpg">
+            </div>
+            <div>
+                <img class="img4" src="/Trabalho3/Studio Motion estudio.jpg">
+            </div>
+        </section>
+        <div class="container">
+            <section class="form-secao">
+                <p class="p" id="contato">
+                    <strong>
+                        Entre em Contato
+                    </strong>
+                </p>
+                <p>
+                    Se tiver dúvidas ou sugestões, utilize o formulário abaixo. Responderemos o mais breve possível!
+                </p>
+
+                <form action="Contato" method="post">
+                    <div class="form-card">
+                        <label for="nome">Nome completo:</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+                    </div>
+
+                    <div class="form-card">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" required placeholder="seu.email@exemplo.com">
+                    </div>
+
+                    <div class="form-card">
+                        <label for="Assunto">Assunto:</label>
+                        <input type="text" id="Assunto" name="Assunto">
+                    </div>
+
+                    <div class="form-card">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit">Enviar Mensagem</button>
+                </form>
+            </section>
+            <section class="info-secao">
+                <p>
+                    <strong>
+                        Canais Diretos
+                    </strong>
+                </p>
+                <div class="info-bloco">
+                    <p>📞 **Telefone:** (11) 98765-4321</p>
+                    <p>📧 **E-mail:** <a class="a"
+                            href="Studiomution:contato@seusite.com.br">Studiomution:contato@seusite.com.br</a></p>
+                    <p>📍 **Endereço:** Av. Exemplo, 1000 - Centro, São Paulo/SP</p>
+                    <p>🕒 **Horário:** Segunda a Sexta, das 9h às 18h</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <button class="Btn">
+            <div class="sign">
+                <svg class="socialSvg whatsappSvg" viewBox="0 0 16 16">
+                    <path
+                        d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z">
+                    </path>
+                </svg>
+            </div>
+
+            <div class="text">Whatsapp</div>
+        </button>
+
+    </footer>
+</body>
+
+</html>

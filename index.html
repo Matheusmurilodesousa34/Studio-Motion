@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #F9FAFB;
+            color: #64748B;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            justify-content: center;
+            height: 100vh;
+        }
+
+
+        .spin {
+
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgb(255, 255, 255);
+            border-top: 5px solid rgb(12, 12, 12);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 30px;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .wave {
+            text-align: center;
+            display: flex;
+            font-size: 24px;
+            color: rgb(0, 0, 0);
+
+        }
+
+        .wave span {
+            display: inline-block;
+            animation: wave 1.5s infinite;
+        }
+
+        .wave span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .wave span:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .wave span:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .wave span:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .wave span:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .wave span:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .wave span:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .wave span:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+
+        .wave span:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+
+        .wave span:nth-child(10) {
+            animation-delay: 0.9s;
+        }
+
+        .wave span:nth-child(11) {
+            animation-delay: 0.1s;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        a {
+            color: #ffffff;
+            /* ou qualquer cor que você quiser */
+            text-decoration: none;
+            /* remove o sublinhado */
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="spin"><a href="index2.html"></div>
+        <div class="wave">
+            <span>C</span>
+            <span>a</span>
+            <span>r</span>
+            <span>r</span>
+            <span>e</span>
+            <span>g</span>
+            <span>a</span>
+            <span>n</span>
+            <span>d</span>
+            <span>o</span>
+            <span>!</span>
+        </div>
+    </main>
+</body>
+
+</html>
